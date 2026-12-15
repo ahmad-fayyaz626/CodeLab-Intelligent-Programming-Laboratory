@@ -254,20 +254,6 @@ Proposed targets: ordinary API p95 <500ms under defined pilot workload; live upd
 
 Compare immediate detailed assistance with progressive student-controlled assistance using the same workspace, comparable tasks and controlled language. Measure completion, time, attempts, help usage, subsequent unaided task performance, perceived workload, frustration and usability. Keep operational records separate from optional consented research data; anonymize study exports and limit retention. Small pilot findings are exploratory. Do not infer intelligence from hint count. Document limitations and participant feedback.
 
-## 16. Seven-day delivery plan
-
-| Day | Frontend/HCI developer | Backend/AI developer |
-|---|---|---|
-| 1 | Design tokens, layouts, API mock foundation | Judge0 proof of concept, DB, contracts together |
-| 2 | Auth, courses, admin approval screens | Auth, approval, enrollment APIs |
-| 3 | Teacher lab/exercise builder | Lab/exercise APIs, execution worker |
-| 4 | Monaco workspace and evaluation UI | Evaluation, drafts, submissions |
-| 5 | Guidance, live monitoring, help UI | Assistance engine, SSE, help APIs |
-| 6 | Real API integration and UI testing | Integration, security, load tests |
-| 7 | Usability pilot, fixes, demo | Reliability fixes, deployment, demo |
-
-Both own contracts and integration. Day 1 contract freeze is a prerequisite for parallel feature work. Use vertical slices and working demos daily. Defer P1 before compromising security or core HCI flows.
-
 ## 17. Decisions and open risks
 
 User-approved: React/Express, Tailwind CSS, Judge0, OmniRoute, four languages, three exercise types, student-controlled suggestions, live teacher monitoring, approval registration, course enrollment, LAN, one week, two developers, 16 GB RAM, 60-user target. Engineering defaults: Prisma, Zod, SSE, session cookies, MSW, PostgreSQL queues, initial limits, cache isolation, publication lock and output normalization. Verify defaults during implementation; changes affecting contracts require joint agreement.
