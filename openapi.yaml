@@ -1,0 +1,5579 @@
+openapi: 3.1.0
+info:
+  title: CodeLab API
+  version: 1.0.0
+  description: Contract-first P0 baseline. Role and ownership rules in data-contracts.md
+    are normative.
+servers:
+- url: /api/v1
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      tags:
+      - health
+      summary: Sanitized service availability
+      x-roles:
+      - public
+      security: []
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Health'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /auth/csrf:
+    get:
+      operationId: getAuthCsrf
+      tags:
+      - auth
+      summary: Obtain session CSRF token
+      x-roles:
+      - public
+      security: []
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Csrf'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /auth/register:
+    post:
+      operationId: postAuthRegister
+      tags:
+      - auth
+      summary: Register student or pending teacher
+      x-roles:
+      - public
+      security: []
+      parameters: []
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+  /auth/login:
+    post:
+      operationId: postAuthLogin
+      tags:
+      - auth
+      summary: Create session; rotate session ID
+      x-roles:
+      - public
+      security: []
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+  /auth/logout:
+    post:
+      operationId: postAuthLogout
+      tags:
+      - auth
+      summary: Revoke session
+      x-roles:
+      - admin
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: &id001
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Ack'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /auth/me:
+    get:
+      operationId: getAuthMe
+      tags:
+      - auth
+      summary: Current account including pending status
+      x-roles:
+      - admin
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+    patch:
+      operationId: patchAuthMe
+      tags:
+      - auth
+      summary: patchAuthMe
+      x-roles:
+      - admin
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfilePatch'
+  /auth/password:
+    post:
+      operationId: postAuthPassword
+      tags:
+      - auth
+      summary: postAuthPassword
+      x-roles:
+      - admin
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Ack'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordChange'
+  /auth/preferences:
+    get:
+      operationId: getAuthPreferences
+      tags:
+      - auth
+      summary: getAuthPreferences
+      x-roles:
+      - admin
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Preferences'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+    put:
+      operationId: putAuthPreferences
+      tags:
+      - auth
+      summary: putAuthPreferences
+      x-roles:
+      - admin
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Preferences'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Preferences'
+  /admin/users:
+    get:
+      operationId: getAdminUsers
+      tags:
+      - admin
+      summary: getAdminUsers
+      x-roles:
+      - admin
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: role
+        in: query
+        schema:
+          type: string
+          enum:
+          - teacher
+          - student
+          - admin
+      - name: status
+        in: query
+        schema: &id004
+          type: string
+          enum:
+          - pending
+          - approved
+          - rejected
+          - suspended
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/User'
+                      page: &id002
+                        type: integer
+                        minimum: 0
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /admin/users/{userId}:
+    get:
+      operationId: getAdminUsersUserid
+      tags:
+      - admin
+      summary: getAdminUsersUserid
+      x-roles:
+      - admin
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema: &id003
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /admin/teachers/{userId}/approval:
+    patch:
+      operationId: patchAdminTeachersUseridApproval
+      tags:
+      - admin
+      summary: patchAdminTeachersUseridApproval
+      x-roles:
+      - admin
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Approval'
+  /admin/users/{userId}/status:
+    patch:
+      operationId: patchAdminUsersUseridStatus
+      tags:
+      - admin
+      summary: patchAdminUsersUseridStatus
+      x-roles:
+      - admin
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountStatus'
+  /admin/audit-logs:
+    get:
+      operationId: getAdminAuditLogs
+      tags:
+      - admin
+      summary: getAdminAuditLogs
+      x-roles:
+      - admin
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/AuditEvent'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /dashboard:
+    get:
+      operationId: getDashboard
+      tags:
+      - dashboard
+      summary: getDashboard
+      x-roles:
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Dashboard'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /languages:
+    get:
+      operationId: getLanguages
+      tags:
+      - languages
+      summary: getLanguages
+      x-roles:
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Language'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /courses:
+    get:
+      operationId: getCourses
+      tags:
+      - courses
+      summary: getCourses
+      x-roles:
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Course'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+    post:
+      operationId: postCourses
+      tags:
+      - courses
+      summary: postCourses
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Course'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseWrite'
+  /courses/{courseId}:
+    get:
+      operationId: getCoursesCourseid
+      tags:
+      - courses
+      summary: getCoursesCourseid
+      x-roles:
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema: *id003
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Course'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+    put:
+      operationId: putCoursesCourseid
+      tags:
+      - courses
+      summary: putCoursesCourseid
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Course'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseWrite'
+  /courses/{courseId}/archive:
+    post:
+      operationId: postCoursesCourseidArchive
+      tags:
+      - courses
+      summary: postCoursesCourseidArchive
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Course'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /courses/{courseId}/join-code:
+    get:
+      operationId: getCoursesCourseidJoinCode
+      tags:
+      - courses
+      summary: getCoursesCourseidJoinCode
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema: *id003
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/JoinCode'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /courses/{courseId}/join-code/rotate:
+    post:
+      operationId: postCoursesCourseidJoinCodeRotate
+      tags:
+      - courses
+      summary: postCoursesCourseidJoinCodeRotate
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/JoinCode'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /enrollments/join:
+    post:
+      operationId: postEnrollmentsJoin
+      tags:
+      - enrollments
+      summary: postEnrollmentsJoin
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Enrollment'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Join'
+  /courses/{courseId}/enrollments:
+    get:
+      operationId: getCoursesCourseidEnrollments
+      tags:
+      - courses
+      summary: getCoursesCourseidEnrollments
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema: *id003
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Enrollment'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /courses/{courseId}/enrollments/{enrollmentId}:
+    delete:
+      operationId: deleteCoursesCourseidEnrollmentsEnrollmentid
+      tags:
+      - courses
+      summary: deleteCoursesCourseidEnrollmentsEnrollmentid
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema: *id003
+      - name: enrollmentId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Ack'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /enrollments/me:
+    get:
+      operationId: getEnrollmentsMe
+      tags:
+      - enrollments
+      summary: getEnrollmentsMe
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Enrollment'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /courses/{courseId}/labs:
+    get:
+      operationId: getCoursesCourseidLabs
+      tags:
+      - courses
+      summary: getCoursesCourseidLabs
+      x-roles:
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema: *id003
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Lab'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+    post:
+      operationId: postCoursesCourseidLabs
+      tags:
+      - courses
+      summary: postCoursesCourseidLabs
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Lab'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LabWrite'
+  /labs/{labId}:
+    get:
+      operationId: getLabsLabid
+      tags:
+      - labs
+      summary: getLabsLabid
+      x-roles:
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: labId
+        in: path
+        required: true
+        schema: *id003
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Lab'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+    put:
+      operationId: putLabsLabid
+      tags:
+      - labs
+      summary: putLabsLabid
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: labId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Lab'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LabWrite'
+    delete:
+      operationId: deleteLabsLabid
+      tags:
+      - labs
+      summary: Delete draft only
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: labId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Ack'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /labs/{labId}/validate:
+    post:
+      operationId: postLabsLabidValidate
+      tags:
+      - labs
+      summary: postLabsLabidValidate
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: labId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/ValidationReport'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /labs/{labId}/publish:
+    post:
+      operationId: postLabsLabidPublish
+      tags:
+      - labs
+      summary: postLabsLabidPublish
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: labId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Lab'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /labs/{labId}/close:
+    post:
+      operationId: postLabsLabidClose
+      tags:
+      - labs
+      summary: postLabsLabidClose
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: labId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Lab'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /labs/{labId}/duplicate:
+    post:
+      operationId: postLabsLabidDuplicate
+      tags:
+      - labs
+      summary: postLabsLabidDuplicate
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: labId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Lab'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /labs/{labId}/exercises:
+    get:
+      operationId: getLabsLabidExercises
+      tags:
+      - labs
+      summary: getLabsLabidExercises
+      x-roles:
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: labId
+        in: path
+        required: true
+        schema: *id003
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Exercise'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+    post:
+      operationId: postLabsLabidExercises
+      tags:
+      - labs
+      summary: postLabsLabidExercises
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: labId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Exercise'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExerciseWrite'
+  /exercises/{exerciseId}:
+    get:
+      operationId: getExercisesExerciseid
+      tags:
+      - exercises
+      summary: getExercisesExerciseid
+      x-roles:
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Exercise'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+    put:
+      operationId: putExercisesExerciseid
+      tags:
+      - exercises
+      summary: putExercisesExerciseid
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Exercise'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExerciseWrite'
+    delete:
+      operationId: deleteExercisesExerciseid
+      tags:
+      - exercises
+      summary: deleteExercisesExerciseid
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Ack'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /exercises/{exerciseId}/answer-key:
+    get:
+      operationId: getExercisesExerciseidAnswerKey
+      tags:
+      - exercises
+      summary: getExercisesExerciseidAnswerKey
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/AnswerKey'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+    put:
+      operationId: putExercisesExerciseidAnswerKey
+      tags:
+      - exercises
+      summary: putExercisesExerciseidAnswerKey
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/AnswerKey'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnswerKey'
+  /exercises/{exerciseId}/public-tests:
+    get:
+      operationId: getExercisesExerciseidPublicTests
+      tags:
+      - exercises
+      summary: getExercisesExerciseidPublicTests
+      x-roles:
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/PublicTest'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /exercises/{exerciseId}/tests:
+    get:
+      operationId: getExercisesExerciseidTests
+      tags:
+      - exercises
+      summary: getExercisesExerciseidTests
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/TestCase'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+    post:
+      operationId: postExercisesExerciseidTests
+      tags:
+      - exercises
+      summary: postExercisesExerciseidTests
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/TestCase'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestWrite'
+  /exercises/{exerciseId}/tests/{itemId}:
+    put:
+      operationId: putExercisesExerciseidTestsItemid
+      tags:
+      - exercises
+      summary: putExercisesExerciseidTestsItemid
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: itemId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/TestCase'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestWrite'
+    delete:
+      operationId: deleteExercisesExerciseidTestsItemid
+      tags:
+      - exercises
+      summary: deleteExercisesExerciseidTestsItemid
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: itemId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Ack'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /exercises/{exerciseId}/teacher-hints:
+    get:
+      operationId: getExercisesExerciseidTeacherHints
+      tags:
+      - exercises
+      summary: getExercisesExerciseidTeacherHints
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/TeacherHint'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+    post:
+      operationId: postExercisesExerciseidTeacherHints
+      tags:
+      - exercises
+      summary: postExercisesExerciseidTeacherHints
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/TeacherHint'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TeacherHintWrite'
+  /exercises/{exerciseId}/teacher-hints/{itemId}:
+    put:
+      operationId: putExercisesExerciseidTeacherHintsItemid
+      tags:
+      - exercises
+      summary: putExercisesExerciseidTeacherHintsItemid
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: itemId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/TeacherHint'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TeacherHintWrite'
+    delete:
+      operationId: deleteExercisesExerciseidTeacherHintsItemid
+      tags:
+      - exercises
+      summary: deleteExercisesExerciseidTeacherHintsItemid
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: itemId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Ack'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /exercises/{exerciseId}/drafts/{language}:
+    get:
+      operationId: getExercisesExerciseidDraftsLanguage
+      tags:
+      - exercises
+      summary: getExercisesExerciseidDraftsLanguage
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: language
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - c
+          - cpp
+          - python
+          - java
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Draft'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+    put:
+      operationId: putExercisesExerciseidDraftsLanguage
+      tags:
+      - exercises
+      summary: putExercisesExerciseidDraftsLanguage
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: language
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - c
+          - cpp
+          - python
+          - java
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Draft'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DraftWrite'
+  /executions:
+    post:
+      operationId: postExecutions
+      tags:
+      - executions
+      summary: postExecutions
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Execution'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RunRequest'
+  /executions/{executionId}:
+    get:
+      operationId: getExecutionsExecutionid
+      tags:
+      - executions
+      summary: getExecutionsExecutionid
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: executionId
+        in: path
+        required: true
+        schema: *id003
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Execution'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /submissions:
+    post:
+      operationId: postSubmissions
+      tags:
+      - submissions
+      summary: postSubmissions
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Submission'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitRequest'
+    get:
+      operationId: getSubmissions
+      tags:
+      - submissions
+      summary: getSubmissions
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: exerciseId
+        in: query
+        schema: *id003
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Submission'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /submissions/{submissionId}:
+    get:
+      operationId: getSubmissionsSubmissionid
+      tags:
+      - submissions
+      summary: getSubmissionsSubmissionid
+      x-roles:
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: submissionId
+        in: path
+        required: true
+        schema: *id003
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Submission'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /exercises/{exerciseId}/predictions:
+    post:
+      operationId: postExercisesExerciseidPredictions
+      tags:
+      - exercises
+      summary: postExercisesExerciseidPredictions
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/PredictionResult'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Prediction'
+  /exercises/{exerciseId}/attempts:
+    get:
+      operationId: getExercisesExerciseidAttempts
+      tags:
+      - exercises
+      summary: getExercisesExerciseidAttempts
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Attempt'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /attempts/{attemptId}:
+    get:
+      operationId: getAttemptsAttemptid
+      tags:
+      - attempts
+      summary: getAttemptsAttemptid
+      x-roles:
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: attemptId
+        in: path
+        required: true
+        schema: *id003
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Attempt'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /exercises/{exerciseId}/assistance:
+    get:
+      operationId: getExercisesExerciseidAssistance
+      tags:
+      - exercises
+      summary: getExercisesExerciseidAssistance
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: attemptId
+        in: query
+        schema: *id003
+        required: true
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/AssistanceState'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /assistance/requests:
+    post:
+      operationId: postAssistanceRequests
+      tags:
+      - assistance
+      summary: postAssistanceRequests
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/AssistanceJob'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssistanceRequest'
+  /assistance/requests/{requestId}:
+    get:
+      operationId: getAssistanceRequestsRequestid
+      tags:
+      - assistance
+      summary: getAssistanceRequestsRequestid
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: requestId
+        in: path
+        required: true
+        schema: *id003
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/AssistanceJob'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /assistance/dismiss:
+    post:
+      operationId: postAssistanceDismiss
+      tags:
+      - assistance
+      summary: postAssistanceDismiss
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Ack'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Dismiss'
+  /assistance/hints/{hintId}/reports:
+    post:
+      operationId: postAssistanceHintsHintidReports
+      tags:
+      - assistance
+      summary: postAssistanceHintsHintidReports
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: hintId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Ack'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HintReport'
+  /labs/{labId}/progress:
+    get:
+      operationId: getLabsLabidProgress
+      tags:
+      - labs
+      summary: getLabsLabidProgress
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: labId
+        in: path
+        required: true
+        schema: *id003
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Progress'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /labs/{labId}/progress/me:
+    get:
+      operationId: getLabsLabidProgressMe
+      tags:
+      - labs
+      summary: getLabsLabidProgressMe
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: labId
+        in: path
+        required: true
+        schema: *id003
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Progress'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /labs/{labId}/students/{studentId}/attempts:
+    get:
+      operationId: getLabsLabidStudentsStudentidAttempts
+      tags:
+      - labs
+      summary: getLabsLabidStudentsStudentidAttempts
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: labId
+        in: path
+        required: true
+        schema: *id003
+      - name: studentId
+        in: path
+        required: true
+        schema: *id003
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Attempt'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /help-requests:
+    post:
+      operationId: postHelpRequests
+      tags:
+      - help-requests
+      summary: postHelpRequests
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/HelpRequest'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HelpWrite'
+    get:
+      operationId: getHelpRequests
+      tags:
+      - help-requests
+      summary: getHelpRequests
+      x-roles:
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: labId
+        in: query
+        schema: *id003
+      - name: status
+        in: query
+        schema: &id020
+          type: string
+          enum:
+          - open
+          - acknowledged
+          - resolved
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                    - items
+                    - page
+                    - pageSize
+                    - total
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/HelpRequest'
+                      page: *id002
+                      pageSize: *id002
+                      total: *id002
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /help-requests/{requestId}:
+    get:
+      operationId: getHelpRequestsRequestid
+      tags:
+      - help-requests
+      summary: getHelpRequestsRequestid
+      x-roles:
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: requestId
+        in: path
+        required: true
+        schema: *id003
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/HelpRequest'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+    patch:
+      operationId: patchHelpRequestsRequestid
+      tags:
+      - help-requests
+      summary: patchHelpRequestsRequestid
+      x-roles:
+      - teacher
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: requestId
+        in: path
+        required: true
+        schema: *id003
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/HelpRequest'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HelpUpdate'
+  /events:
+    get:
+      operationId: getEvents
+      tags:
+      - events
+      summary: Scoped SSE invalidation stream
+      x-roles:
+      - teacher
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: labId
+        in: query
+        schema: *id003
+      responses:
+        '200':
+          description: SSE stream; data is Event JSON
+          content:
+            text/event-stream:
+              schema: *id001
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /exercises/{exerciseId}/initial-attempt:
+    post:
+      operationId: postExercisesExerciseidInitialAttempt
+      tags:
+      - exercises
+      summary: Create or reuse initial snapshot for introductory assistance without
+        execution
+      x-roles:
+      - student
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: exerciseId
+        in: path
+        required: true
+        schema: *id003
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 128
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Attempt'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InitialAttempt'
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: codelab.sid
+  schemas:
+    Error:
+      type: object
+      properties:
+        success:
+          const: false
+        error:
+          type: object
+          properties:
+            code: *id001
+            message: *id001
+            requestId: *id001
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  field: *id001
+                  message: *id001
+                required:
+                - field
+                - message
+          required:
+          - code
+          - message
+          - requestId
+      required:
+      - success
+      - error
+    Ack:
+      type: object
+      properties:
+        message: *id001
+      required:
+      - message
+    Csrf:
+      type: object
+      properties:
+        csrfToken: *id001
+      required:
+      - csrfToken
+    User:
+      type: object
+      properties:
+        id: *id003
+        name: *id001
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum:
+          - admin
+          - teacher
+          - student
+        status: *id004
+        createdAt: &id005
+          type: string
+          format: date-time
+      required:
+      - id
+      - name
+      - email
+      - role
+      - status
+      - createdAt
+    StudentSummary:
+      type: object
+      properties:
+        id: *id003
+        name: *id001
+      required:
+      - id
+      - name
+    Register:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 12
+          maxLength: 128
+        role:
+          type: string
+          enum:
+          - teacher
+          - student
+      required:
+      - name
+      - email
+      - password
+      - role
+      additionalProperties: false
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password: *id001
+      required:
+      - email
+      - password
+      additionalProperties: false
+    ProfilePatch:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+      required: []
+      additionalProperties: false
+    PasswordChange:
+      type: object
+      properties:
+        currentPassword: *id001
+        newPassword:
+          type: string
+          minLength: 12
+          maxLength: 128
+      required:
+      - currentPassword
+      - newPassword
+      additionalProperties: false
+    Preferences:
+      type: object
+      properties:
+        theme:
+          type: string
+          enum:
+          - light
+          - dark
+          - system
+        editorFontSize:
+          type: integer
+          minimum: 12
+          maximum: 32
+      required:
+      - theme
+      - editorFontSize
+      additionalProperties: false
+    Approval:
+      type: object
+      properties:
+        decision:
+          type: string
+          enum:
+          - approved
+          - rejected
+        reason: *id001
+      required:
+      - decision
+      additionalProperties: false
+    AccountStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - approved
+          - suspended
+      required:
+      - status
+      additionalProperties: false
+    CourseWrite:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 160
+        description: *id001
+      required:
+      - title
+      - description
+      additionalProperties: false
+    Course:
+      type: object
+      properties:
+        id: *id003
+        teacherId: *id003
+        title: *id001
+        description: *id001
+        archived: &id010
+          type: boolean
+        createdAt: *id005
+      required:
+      - id
+      - teacherId
+      - title
+      - description
+      - archived
+      - createdAt
+    Join:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 6
+          maxLength: 64
+      required:
+      - code
+      additionalProperties: false
+    JoinCode:
+      type: object
+      properties:
+        code: *id001
+      required:
+      - code
+    Enrollment:
+      type: object
+      properties:
+        id: *id003
+        courseId: *id003
+        student:
+          $ref: '#/components/schemas/StudentSummary'
+        joinedAt: *id005
+      required:
+      - id
+      - courseId
+      - student
+      - joinedAt
+    Policy:
+      type: object
+      properties:
+        maxLevel:
+          type: integer
+          minimum: 0
+          maximum: 4
+        mode:
+          type: string
+          enum:
+          - progressive
+          - immediate
+          - disabled
+        suggestAfterFailures:
+          type: integer
+          minimum: 1
+        maxGenerations:
+          type: integer
+          minimum: 0
+          maximum: 20
+      required:
+      - maxLevel
+      - mode
+      - suggestAfterFailures
+      - maxGenerations
+      additionalProperties: false
+    LabWrite:
+      type: object
+      properties:
+        title: *id001
+        instructions: *id001
+        learningObjectives: &id006
+          type: array
+          items: *id001
+        opensAt: &id007
+          anyOf:
+          - *id005
+          - type: 'null'
+        closesAt: &id008
+          anyOf:
+          - *id005
+          - type: 'null'
+        policy: &id009
+          $ref: '#/components/schemas/Policy'
+      required:
+      - title
+      - instructions
+      - learningObjectives
+      - opensAt
+      - closesAt
+      - policy
+      additionalProperties: false
+    Lab:
+      type: object
+      properties:
+        id: *id003
+        courseId: *id003
+        title: *id001
+        instructions: *id001
+        learningObjectives: *id006
+        opensAt: *id007
+        closesAt: *id008
+        policy: *id009
+        status:
+          type: string
+          enum:
+          - draft
+          - published
+          - closed
+        createdAt: *id005
+      required:
+      - id
+      - courseId
+      - title
+      - instructions
+      - learningObjectives
+      - opensAt
+      - closesAt
+      - policy
+      - status
+      - createdAt
+    Language:
+      type: object
+      properties:
+        key:
+          type: string
+          enum:
+          - c
+          - cpp
+          - python
+          - java
+        label: *id001
+        version: *id001
+        available: *id010
+      required:
+      - key
+      - label
+      - version
+      - available
+    LanguageConfig:
+      type: object
+      properties:
+        language:
+          type: string
+          enum:
+          - c
+          - cpp
+          - python
+          - java
+        starterCode:
+          type: string
+          maxLength: 32768
+      required:
+      - language
+      - starterCode
+      additionalProperties: false
+    Choice:
+      type: object
+      properties:
+        id: *id003
+        text: *id001
+      required:
+      - id
+      - text
+      additionalProperties: false
+    Example:
+      type: object
+      properties:
+        input: *id001
+        output: *id001
+      required:
+      - input
+      - output
+      additionalProperties: false
+    Question:
+      type: object
+      properties:
+        kind:
+          type: string
+          enum:
+          - output
+          - choice
+        prompt: *id001
+        code: *id001
+        language:
+          type: string
+          enum:
+          - c
+          - cpp
+          - python
+          - java
+        choices:
+          type: array
+          items:
+            $ref: '#/components/schemas/Choice'
+      required:
+      - kind
+      - prompt
+      - code
+      - language
+      - choices
+      additionalProperties: false
+    AnswerKey:
+      type: object
+      properties:
+        expectedOutput:
+          anyOf:
+          - *id001
+          - type: 'null'
+        correctChoiceId:
+          anyOf:
+          - *id003
+          - type: 'null'
+        explanation: *id001
+      required:
+      - expectedOutput
+      - correctChoiceId
+      - explanation
+      additionalProperties: false
+    ExerciseWrite:
+      type: object
+      properties:
+        title: *id001
+        description: *id001
+        type: &id011
+          type: string
+          enum:
+          - coding
+          - debugging
+          - comprehension
+        position: *id002
+        marks: *id002
+        languages: &id012
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageConfig'
+        examples: &id013
+          type: array
+          items:
+            $ref: '#/components/schemas/Example'
+        policy: &id014
+          anyOf:
+          - $ref: '#/components/schemas/Policy'
+          - type: 'null'
+        question: &id015
+          anyOf:
+          - $ref: '#/components/schemas/Question'
+          - type: 'null'
+      required:
+      - title
+      - description
+      - type
+      - position
+      - marks
+      - languages
+      - examples
+      - policy
+      - question
+      additionalProperties: false
+    Exercise:
+      type: object
+      properties:
+        id: *id003
+        labId: *id003
+        revision: *id002
+        title: *id001
+        description: *id001
+        type: *id011
+        position: *id002
+        marks: *id002
+        languages: *id012
+        examples: *id013
+        policy: *id014
+        question: *id015
+      required:
+      - id
+      - labId
+      - revision
+      - title
+      - description
+      - type
+      - position
+      - marks
+      - languages
+      - examples
+      - policy
+      - question
+    TestWrite:
+      type: object
+      properties:
+        input: *id001
+        expectedOutput: *id001
+        visibility: &id016
+          type: string
+          enum:
+          - public
+          - hidden
+        weight: &id017
+          type: number
+          exclusiveMinimum: 0
+      required:
+      - input
+      - expectedOutput
+      - visibility
+      - weight
+      additionalProperties: false
+    TestCase:
+      type: object
+      properties:
+        id: *id003
+        input: *id001
+        expectedOutput: *id001
+        visibility: *id016
+        weight: *id017
+      required:
+      - id
+      - input
+      - expectedOutput
+      - visibility
+      - weight
+    PublicTest:
+      type: object
+      properties:
+        id: *id003
+        input: *id001
+        expectedOutput: *id001
+      required:
+      - id
+      - input
+      - expectedOutput
+    TeacherHintWrite:
+      type: object
+      properties:
+        level: &id018
+          type: integer
+          minimum: 1
+          maximum: 4
+        text: *id001
+        diagnosticCode: &id019
+          anyOf:
+          - *id001
+          - type: 'null'
+      required:
+      - level
+      - text
+      - diagnosticCode
+      additionalProperties: false
+    TeacherHint:
+      type: object
+      properties:
+        id: *id003
+        level: *id018
+        text: *id001
+        diagnosticCode: *id019
+      required:
+      - id
+      - level
+      - text
+      - diagnosticCode
+    ValidationReport:
+      type: object
+      properties:
+        valid: *id010
+        issues:
+          type: array
+          items: *id001
+      required:
+      - valid
+      - issues
+    DraftWrite:
+      type: object
+      properties:
+        sourceCode:
+          type: string
+          maxLength: 32768
+        revision: *id002
+      required:
+      - sourceCode
+      - revision
+      additionalProperties: false
+    Draft:
+      type: object
+      properties:
+        exerciseId: *id003
+        language:
+          type: string
+          enum:
+          - c
+          - cpp
+          - python
+          - java
+        sourceCode: *id001
+        revision: *id002
+        updatedAt: *id005
+      required:
+      - exerciseId
+      - language
+      - sourceCode
+      - revision
+      - updatedAt
+    RunRequest:
+      type: object
+      properties:
+        exerciseId: *id003
+        language:
+          type: string
+          enum:
+          - c
+          - cpp
+          - python
+          - java
+        sourceCode:
+          type: string
+          maxLength: 32768
+        customInput:
+          type: string
+          maxLength: 8192
+        publicTestId: *id003
+      required:
+      - exerciseId
+      - language
+      - sourceCode
+      additionalProperties: false
+      oneOf:
+      - required:
+        - customInput
+        not:
+          required:
+          - publicTestId
+      - required:
+        - publicTestId
+        not:
+          required:
+          - customInput
+    SubmitRequest:
+      type: object
+      properties:
+        exerciseId: *id003
+        language:
+          type: string
+          enum:
+          - c
+          - cpp
+          - python
+          - java
+        sourceCode:
+          type: string
+          maxLength: 32768
+      required:
+      - exerciseId
+      - language
+      - sourceCode
+      additionalProperties: false
+    Prediction:
+      type: object
+      properties:
+        output: *id001
+        choiceId: *id003
+      required: []
+      additionalProperties: false
+      oneOf:
+      - required:
+        - output
+        not:
+          required:
+          - choiceId
+      - required:
+        - choiceId
+        not:
+          required:
+          - output
+    Job:
+      type: object
+      properties:
+        id: *id003
+        attemptId: *id003
+        status:
+          type: string
+          enum:
+          - queued
+          - dispatched
+          - processing
+          - completed
+          - failed
+          - timed_out
+        createdAt: *id005
+        updatedAt: *id005
+        failureCode:
+          anyOf:
+          - *id001
+          - type: 'null'
+      required:
+      - id
+      - attemptId
+      - status
+      - createdAt
+      - updatedAt
+      - failureCode
+    TestResult:
+      type: object
+      properties:
+        testId: *id003
+        passed: *id010
+        input: *id001
+        expectedOutput: *id001
+        actualOutput: *id001
+      required:
+      - testId
+      - passed
+    Evaluation:
+      type: object
+      properties:
+        outcome:
+          type: string
+          enum:
+          - accepted
+          - wrong_answer
+          - compile_error
+          - runtime_error
+          - time_limit
+          - memory_limit
+          - output_limit
+        passedTests: *id002
+        totalTests: *id002
+        stdout: *id001
+        diagnostic:
+          anyOf:
+          - *id001
+          - type: 'null'
+        publicResults:
+          type: array
+          items:
+            $ref: '#/components/schemas/TestResult'
+        durationMs: *id002
+      required:
+      - outcome
+      - passedTests
+      - totalTests
+      - stdout
+      - diagnostic
+      - publicResults
+      - durationMs
+    Attempt:
+      type: object
+      properties:
+        id: *id003
+        exerciseId: *id003
+        studentId: *id003
+        language:
+          anyOf:
+          - type: string
+            enum:
+            - c
+            - cpp
+            - python
+            - java
+          - type: 'null'
+        sourceCode:
+          anyOf:
+          - *id001
+          - type: 'null'
+        kind:
+          type: string
+          enum:
+          - run
+          - submit
+          - prediction
+        createdAt: *id005
+        evaluation:
+          anyOf:
+          - $ref: '#/components/schemas/Evaluation'
+          - type: 'null'
+      required:
+      - id
+      - exerciseId
+      - studentId
+      - language
+      - sourceCode
+      - kind
+      - createdAt
+      - evaluation
+    Execution:
+      type: object
+      properties:
+        job:
+          $ref: '#/components/schemas/Job'
+        attempt:
+          $ref: '#/components/schemas/Attempt'
+      required:
+      - job
+      - attempt
+    Submission:
+      type: object
+      properties:
+        id: *id003
+        attemptId: *id003
+        exerciseId: *id003
+        status:
+          type: string
+          enum:
+          - pending
+          - evaluated
+          - failed
+        score:
+          anyOf:
+          - type: number
+            minimum: 0
+          - type: 'null'
+        correct:
+          anyOf:
+          - *id010
+          - type: 'null'
+        createdAt: *id005
+      required:
+      - id
+      - attemptId
+      - exerciseId
+      - status
+      - score
+      - correct
+      - createdAt
+    PredictionResult:
+      type: object
+      properties:
+        submission:
+          $ref: '#/components/schemas/Submission'
+        explanation: *id001
+        expectedOutput:
+          anyOf:
+          - *id001
+          - type: 'null'
+        correctChoiceId:
+          anyOf:
+          - *id003
+          - type: 'null'
+      required:
+      - submission
+      - explanation
+      - expectedOutput
+      - correctChoiceId
+    AssistanceRequest:
+      type: object
+      properties:
+        exerciseId: *id003
+        attemptId: *id003
+        requestedLevel:
+          type: integer
+          minimum: 1
+          maximum: 4
+      required:
+      - exerciseId
+      - attemptId
+      - requestedLevel
+      additionalProperties: false
+    Hint:
+      type: object
+      properties:
+        id: *id003
+        attemptId: *id003
+        level:
+          type: integer
+          minimum: 1
+          maximum: 4
+        text: *id001
+        source:
+          type: string
+          enum:
+          - rule
+          - teacher
+          - cache
+          - ai
+      required:
+      - id
+      - attemptId
+      - level
+      - text
+      - source
+    AssistanceJob:
+      type: object
+      properties:
+        id: *id003
+        status:
+          type: string
+          enum:
+          - queued
+          - processing
+          - completed
+          - failed
+          - timed_out
+        hint:
+          anyOf:
+          - $ref: '#/components/schemas/Hint'
+          - type: 'null'
+        failureCode:
+          anyOf:
+          - *id001
+          - type: 'null'
+      required:
+      - id
+      - status
+      - hint
+      - failureCode
+    AssistanceState:
+      type: object
+      properties:
+        attemptId: *id003
+        revealedHints:
+          type: array
+          items:
+            $ref: '#/components/schemas/Hint'
+        nextLevel:
+          anyOf:
+          - *id002
+          - type: 'null'
+        suggested: *id010
+        eligible: *id010
+        reason:
+          anyOf:
+          - *id001
+          - type: 'null'
+      required:
+      - attemptId
+      - revealedHints
+      - nextLevel
+      - suggested
+      - eligible
+      - reason
+    Dismiss:
+      type: object
+      properties:
+        attemptId: *id003
+      required:
+      - attemptId
+      additionalProperties: false
+    HintReport:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 1000
+      required:
+      - reason
+      additionalProperties: false
+    HelpWrite:
+      type: object
+      properties:
+        labId: *id003
+        exerciseId: *id003
+        message:
+          type: string
+          maxLength: 2000
+      required:
+      - labId
+      - exerciseId
+      - message
+      additionalProperties: false
+    HelpRequest:
+      type: object
+      properties:
+        id: *id003
+        labId: *id003
+        exerciseId: *id003
+        student:
+          $ref: '#/components/schemas/StudentSummary'
+        message: *id001
+        status: *id020
+        response:
+          anyOf:
+          - *id001
+          - type: 'null'
+        createdAt: *id005
+        updatedAt: *id005
+      required:
+      - id
+      - labId
+      - exerciseId
+      - student
+      - message
+      - status
+      - response
+      - createdAt
+      - updatedAt
+    HelpUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - acknowledged
+          - resolved
+        response: *id001
+      required:
+      - status
+      additionalProperties: false
+    Progress:
+      type: object
+      properties:
+        student:
+          $ref: '#/components/schemas/StudentSummary'
+        completedExercises: *id002
+        totalExercises: *id002
+        attemptCount: *id002
+        hintCount: *id002
+        latestAttemptId:
+          anyOf:
+          - *id003
+          - type: 'null'
+        openHelpCount: *id002
+      required:
+      - student
+      - completedExercises
+      - totalExercises
+      - attemptCount
+      - hintCount
+      - latestAttemptId
+      - openHelpCount
+    Dashboard:
+      type: object
+      properties:
+        courseCount: *id002
+        labCount: *id002
+        openHelpCount: *id002
+      required:
+      - courseCount
+      - labCount
+      - openHelpCount
+    AuditEvent:
+      type: object
+      properties:
+        id: *id003
+        actorId:
+          anyOf:
+          - *id003
+          - type: 'null'
+        action: *id001
+        resourceId:
+          anyOf:
+          - *id003
+          - type: 'null'
+        createdAt: *id005
+      required:
+      - id
+      - actorId
+      - action
+      - resourceId
+      - createdAt
+    Health:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - ok
+          - degraded
+        executionAvailable: *id010
+        aiAvailable: *id010
+      required:
+      - status
+      - executionAvailable
+      - aiAvailable
+    Event:
+      type: object
+      properties:
+        id: *id001
+        type:
+          type: string
+          enum:
+          - execution.updated
+          - submission.updated
+          - assistance.updated
+          - progress.updated
+          - help.updated
+          - access.revoked
+        resourceId: *id003
+        labId:
+          anyOf:
+          - *id003
+          - type: 'null'
+        occurredAt: *id005
+      required:
+      - id
+      - type
+      - resourceId
+      - labId
+      - occurredAt
+    InitialAttempt:
+      type: object
+      properties:
+        language:
+          anyOf:
+          - type: string
+            enum:
+            - c
+            - cpp
+            - python
+            - java
+          - type: 'null'
+        sourceCode:
+          anyOf:
+          - type: string
+            maxLength: 32768
+          - type: 'null'
+      required:
+      - language
+      - sourceCode
+      additionalProperties: false
+  responses:
+    ErrorResponse:
+      description: Standard error; see data-contracts.md
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
