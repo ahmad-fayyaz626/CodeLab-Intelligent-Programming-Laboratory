@@ -1,0 +1,223 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(uuid()) @db.Uuid
+  email        String        @unique
+  name         String
+  passwordHash String
+  role         String
+  status       String
+  createdAt    DateTime      @default(now())
+  sessions     Session[]
+  courses      Course[]
+  enrollments  Enrollment[]
+  drafts       Draft[]
+  attempts     Attempt[]
+  help         HelpRequest[]
+  keys         Idempotency[]
+}
+
+model Session {
+  id        String   @id
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  csrf      String
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+model Course {
+  id          String       @id @default(uuid()) @db.Uuid
+  teacherId   String       @db.Uuid
+  teacher     User         @relation(fields: [teacherId], references: [id])
+  title       String
+  description String
+  joinCode    String       @unique
+  archived    Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  enrollments Enrollment[]
+  labs        Lab[]
+}
+
+model Enrollment {
+  id        String   @id @default(uuid()) @db.Uuid
+  courseId  String   @db.Uuid
+  course    Course   @relation(fields: [courseId], references: [id])
+  studentId String   @db.Uuid
+  student   User     @relation(fields: [studentId], references: [id])
+  joinedAt  DateTime @default(now())
+
+  @@unique([courseId, studentId])
+  @@index([studentId])
+}
+
+model Lab {
+  id                 String        @id @default(uuid()) @db.Uuid
+  courseId           String        @db.Uuid
+  course             Course        @relation(fields: [courseId], references: [id])
+  title              String
+  instructions       String
+  learningObjectives String[]
+  opensAt            DateTime?
+  closesAt           DateTime?
+  policy             Json
+  status             String        @default("draft")
+  createdAt          DateTime      @default(now())
+  exercises          Exercise[]
+  help               HelpRequest[]
+
+  @@index([courseId])
+}
+
+model Exercise {
+  id          String        @id @default(uuid()) @db.Uuid
+  labId       String        @db.Uuid
+  lab         Lab           @relation(fields: [labId], references: [id])
+  title       String
+  description String
+  type        String
+  position    Int
+  marks       Int
+  revision    Int           @default(0)
+  languages   Json
+  examples    Json
+  policy      Json?
+  question    Json?
+  answerKey   Json?
+  tests       TestCase[]
+  hints       TeacherHint[]
+  drafts      Draft[]
+  attempts    Attempt[]
+  help        HelpRequest[]
+
+  @@index([labId, position])
+}
+
+model TestCase {
+  id             String   @id @default(uuid()) @db.Uuid
+  exerciseId     String   @db.Uuid
+  exercise       Exercise @relation(fields: [exerciseId], references: [id])
+  input          String
+  expectedOutput String
+  visibility     String
+  weight         Float
+}
+
+model TeacherHint {
+  id             String   @id @default(uuid()) @db.Uuid
+  exerciseId     String   @db.Uuid
+  exercise       Exercise @relation(fields: [exerciseId], references: [id])
+  level          Int
+  text           String
+  diagnosticCode String?
+
+  @@index([exerciseId, level])
+}
+
+model Draft {
+  studentId  String   @db.Uuid
+  student    User     @relation(fields: [studentId], references: [id])
+  exerciseId String   @db.Uuid
+  exercise   Exercise @relation(fields: [exerciseId], references: [id])
+  language   String
+  sourceCode String
+  revision   Int      @default(1)
+  updatedAt  DateTime @updatedAt
+
+  @@id([studentId, exerciseId, language])
+}
+
+model Attempt {
+  id          String        @id @default(uuid()) @db.Uuid
+  exerciseId  String        @db.Uuid
+  exercise    Exercise      @relation(fields: [exerciseId], references: [id])
+  studentId   String        @db.Uuid
+  student     User          @relation(fields: [studentId], references: [id])
+  language    String?
+  sourceCode  String?
+  kind        String
+  evaluation  Json?
+  createdAt   DateTime      @default(now())
+  dismissedAt DateTime?
+  job         ExecutionJob?
+  submission  Submission?
+  hints       Hint[]
+
+  @@index([studentId, exerciseId, createdAt])
+}
+
+model ExecutionJob {
+  id          String   @id @default(uuid()) @db.Uuid
+  attemptId   String   @unique @db.Uuid
+  attempt     Attempt  @relation(fields: [attemptId], references: [id])
+  status      String   @default("queued")
+  failureCode String?
+  payload     Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model Submission {
+  id        String   @id @default(uuid()) @db.Uuid
+  attemptId String   @unique @db.Uuid
+  attempt   Attempt  @relation(fields: [attemptId], references: [id])
+  status    String   @default("pending")
+  correct   Boolean?
+  score     Float?
+  createdAt DateTime @default(now())
+}
+
+model Hint {
+  id        String  @id @default(uuid()) @db.Uuid
+  attemptId String  @db.Uuid
+  attempt   Attempt @relation(fields: [attemptId], references: [id])
+  level     Int
+  text      String
+  source    String
+
+  @@unique([attemptId, level])
+}
+
+model HintCache {
+  key  String @id
+  text String
+}
+
+model HelpRequest {
+  id         String   @id @default(uuid()) @db.Uuid
+  labId      String   @db.Uuid
+  lab        Lab      @relation(fields: [labId], references: [id])
+  exerciseId String   @db.Uuid
+  exercise   Exercise @relation(fields: [exerciseId], references: [id])
+  studentId  String   @db.Uuid
+  student    User     @relation(fields: [studentId], references: [id])
+  message    String
+  status     String   @default("open")
+  response   String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([labId, status])
+}
+
+model Idempotency {
+  studentId   String   @db.Uuid
+  student     User     @relation(fields: [studentId], references: [id])
+  operation   String
+  key         String
+  fingerprint String
+  response    Json
+  createdAt   DateTime @default(now())
+
+  @@id([studentId, operation, key])
+}

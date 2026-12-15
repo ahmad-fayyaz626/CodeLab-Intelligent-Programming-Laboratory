@@ -1,0 +1,1174 @@
+{
+  "Error": {
+    "success": false,
+    "error": {
+      "code": "Demo code ",
+      "message": "Demo message ",
+      "requestId": "Demo requestId "
+    }
+  },
+  "Ack": {
+    "message": "Demo message "
+  },
+  "Csrf": {
+    "csrfToken": "Demo csrfToken "
+  },
+  "User": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "name": "Demo name ",
+    "email": "demo@example.test",
+    "role": "admin",
+    "status": "pending",
+    "createdAt": "2026-12-15T09:00:00Z"
+  },
+  "StudentSummary": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "name": "Demo name "
+  },
+  "Register": {
+    "name": "Demo name x",
+    "email": "demo@example.test",
+    "password": "Demo password xxxxxxxxxxxx",
+    "role": "teacher"
+  },
+  "Login": {
+    "email": "demo@example.test",
+    "password": "Demo password "
+  },
+  "ProfilePatch": {
+    "name": "Demo User"
+  },
+  "PasswordChange": {
+    "currentPassword": "Demo currentPassword ",
+    "newPassword": "Demo newPassword xxxxxxxxxxxx"
+  },
+  "Preferences": {
+    "theme": "light",
+    "editorFontSize": 12
+  },
+  "Approval": {
+    "decision": "approved"
+  },
+  "AccountStatus": {
+    "status": "approved"
+  },
+  "CourseWrite": {
+    "title": "Demo title x",
+    "description": "Demo description "
+  },
+  "Course": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "teacherId": "d621d415-ed17-585a-b1c2-4438ebb3c04e",
+    "title": "Demo title ",
+    "description": "Demo description ",
+    "archived": true,
+    "createdAt": "2026-12-15T09:00:00Z"
+  },
+  "Join": {
+    "code": "Demo code xxxxxx"
+  },
+  "JoinCode": {
+    "code": "Demo code "
+  },
+  "Enrollment": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "courseId": "e66cce74-fa9e-5350-b03d-43a7e6035847",
+    "student": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "name": "Demo name "
+    },
+    "joinedAt": "2026-12-15T09:00:00Z"
+  },
+  "Policy": {
+    "maxLevel": 0,
+    "mode": "progressive",
+    "suggestAfterFailures": 1,
+    "maxGenerations": 0
+  },
+  "LabWrite": {
+    "title": "Demo title ",
+    "instructions": "Demo instructions ",
+    "learningObjectives": [],
+    "opensAt": null,
+    "closesAt": null,
+    "policy": {
+      "maxLevel": 0,
+      "mode": "progressive",
+      "suggestAfterFailures": 1,
+      "maxGenerations": 0
+    }
+  },
+  "Lab": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "courseId": "e66cce74-fa9e-5350-b03d-43a7e6035847",
+    "title": "Demo title ",
+    "instructions": "Demo instructions ",
+    "learningObjectives": [],
+    "opensAt": null,
+    "closesAt": null,
+    "policy": {
+      "maxLevel": 0,
+      "mode": "progressive",
+      "suggestAfterFailures": 1,
+      "maxGenerations": 0
+    },
+    "status": "draft",
+    "createdAt": "2026-12-15T09:00:00Z"
+  },
+  "Language": {
+    "key": "c",
+    "label": "Demo label ",
+    "version": "Demo version ",
+    "available": true
+  },
+  "LanguageConfig": {
+    "language": "c",
+    "starterCode": "Demo starterCode "
+  },
+  "Choice": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "text": "Demo text "
+  },
+  "Example": {
+    "input": "Demo input ",
+    "output": "Demo output "
+  },
+  "Question": {
+    "kind": "output",
+    "prompt": "Demo prompt ",
+    "code": "Demo code ",
+    "language": "c",
+    "choices": []
+  },
+  "AnswerKey": {
+    "expectedOutput": null,
+    "correctChoiceId": null,
+    "explanation": "Demo explanation "
+  },
+  "ExerciseWrite": {
+    "title": "Demo title ",
+    "description": "Demo description ",
+    "type": "coding",
+    "position": 0,
+    "marks": 0,
+    "languages": [],
+    "examples": [],
+    "policy": null,
+    "question": null
+  },
+  "Exercise": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "labId": "051c2d0b-1639-503a-8f72-d321da33616d",
+    "revision": 0,
+    "title": "Demo title ",
+    "description": "Demo description ",
+    "type": "coding",
+    "position": 0,
+    "marks": 0,
+    "languages": [],
+    "examples": [],
+    "policy": null,
+    "question": null
+  },
+  "TestWrite": {
+    "input": "Demo input ",
+    "expectedOutput": "Demo expectedOutput ",
+    "visibility": "public",
+    "weight": 1
+  },
+  "TestCase": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "input": "Demo input ",
+    "expectedOutput": "Demo expectedOutput ",
+    "visibility": "public",
+    "weight": 1
+  },
+  "PublicTest": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "input": "Demo input ",
+    "expectedOutput": "Demo expectedOutput "
+  },
+  "TeacherHintWrite": {
+    "level": 1,
+    "text": "Demo text ",
+    "diagnosticCode": null
+  },
+  "TeacherHint": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "level": 1,
+    "text": "Demo text ",
+    "diagnosticCode": null
+  },
+  "ValidationReport": {
+    "valid": true,
+    "issues": []
+  },
+  "DraftWrite": {
+    "sourceCode": "Demo sourceCode ",
+    "revision": 0
+  },
+  "Draft": {
+    "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+    "language": "c",
+    "sourceCode": "Demo sourceCode ",
+    "revision": 0,
+    "updatedAt": "2026-12-15T09:00:00Z"
+  },
+  "RunRequest": {
+    "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+    "language": "c",
+    "sourceCode": "Demo sourceCode ",
+    "customInput": "Demo customInput "
+  },
+  "SubmitRequest": {
+    "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+    "language": "c",
+    "sourceCode": "Demo sourceCode "
+  },
+  "Prediction": {
+    "output": "Demo output "
+  },
+  "Job": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "attemptId": "573783d0-7f77-5b42-bbec-6da011c05017",
+    "status": "queued",
+    "createdAt": "2026-12-15T09:00:00Z",
+    "updatedAt": "2026-12-15T09:00:00Z",
+    "failureCode": null
+  },
+  "TestResult": {
+    "testId": "301c54e9-653d-590f-8b27-ef8dd7422d3c",
+    "passed": true
+  },
+  "Evaluation": {
+    "outcome": "accepted",
+    "passedTests": 0,
+    "totalTests": 0,
+    "stdout": "Demo stdout ",
+    "diagnostic": null,
+    "publicResults": [],
+    "durationMs": 0
+  },
+  "Attempt": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+    "studentId": "d3a13169-53a0-5db2-8088-03883762d631",
+    "language": null,
+    "sourceCode": null,
+    "kind": "run",
+    "createdAt": "2026-12-15T09:00:00Z",
+    "evaluation": null
+  },
+  "Execution": {
+    "job": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "attemptId": "573783d0-7f77-5b42-bbec-6da011c05017",
+      "status": "queued",
+      "createdAt": "2026-12-15T09:00:00Z",
+      "updatedAt": "2026-12-15T09:00:00Z",
+      "failureCode": null
+    },
+    "attempt": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+      "studentId": "d3a13169-53a0-5db2-8088-03883762d631",
+      "language": null,
+      "sourceCode": null,
+      "kind": "run",
+      "createdAt": "2026-12-15T09:00:00Z",
+      "evaluation": null
+    }
+  },
+  "Submission": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "attemptId": "573783d0-7f77-5b42-bbec-6da011c05017",
+    "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+    "status": "pending",
+    "score": null,
+    "correct": null,
+    "createdAt": "2026-12-15T09:00:00Z"
+  },
+  "PredictionResult": {
+    "submission": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "attemptId": "573783d0-7f77-5b42-bbec-6da011c05017",
+      "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+      "status": "pending",
+      "score": null,
+      "correct": null,
+      "createdAt": "2026-12-15T09:00:00Z"
+    },
+    "explanation": "Demo explanation ",
+    "expectedOutput": null,
+    "correctChoiceId": null
+  },
+  "AssistanceRequest": {
+    "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+    "attemptId": "573783d0-7f77-5b42-bbec-6da011c05017",
+    "requestedLevel": 1
+  },
+  "Hint": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "attemptId": "573783d0-7f77-5b42-bbec-6da011c05017",
+    "level": 1,
+    "text": "Demo text ",
+    "source": "rule"
+  },
+  "AssistanceJob": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "status": "queued",
+    "hint": null,
+    "failureCode": null
+  },
+  "AssistanceState": {
+    "attemptId": "573783d0-7f77-5b42-bbec-6da011c05017",
+    "revealedHints": [],
+    "nextLevel": null,
+    "suggested": true,
+    "eligible": true,
+    "reason": null
+  },
+  "Dismiss": {
+    "attemptId": "573783d0-7f77-5b42-bbec-6da011c05017"
+  },
+  "HintReport": {
+    "reason": "Demo reason "
+  },
+  "HelpWrite": {
+    "labId": "051c2d0b-1639-503a-8f72-d321da33616d",
+    "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+    "message": "Demo message "
+  },
+  "HelpRequest": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "labId": "051c2d0b-1639-503a-8f72-d321da33616d",
+    "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+    "student": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "name": "Demo name "
+    },
+    "message": "Demo message ",
+    "status": "open",
+    "response": null,
+    "createdAt": "2026-12-15T09:00:00Z",
+    "updatedAt": "2026-12-15T09:00:00Z"
+  },
+  "HelpUpdate": {
+    "status": "acknowledged"
+  },
+  "Progress": {
+    "student": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "name": "Demo name "
+    },
+    "completedExercises": 0,
+    "totalExercises": 0,
+    "attemptCount": 0,
+    "hintCount": 0,
+    "latestAttemptId": null,
+    "openHelpCount": 0
+  },
+  "Dashboard": {
+    "courseCount": 0,
+    "labCount": 0,
+    "openHelpCount": 0
+  },
+  "AuditEvent": {
+    "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+    "actorId": null,
+    "action": "Demo action ",
+    "resourceId": null,
+    "createdAt": "2026-12-15T09:00:00Z"
+  },
+  "Health": {
+    "status": "ok",
+    "executionAvailable": true,
+    "aiAvailable": true
+  },
+  "Event": {
+    "id": "Demo id ",
+    "type": "execution.updated",
+    "resourceId": "94175e78-17c1-5c18-be44-ad4333235bd6",
+    "labId": null,
+    "occurredAt": "2026-12-15T09:00:00Z"
+  },
+  "InitialAttempt": {
+    "language": null,
+    "sourceCode": null
+  },
+  "UserPage": {
+    "items": [
+      {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "name": "Demo name ",
+        "email": "demo@example.test",
+        "role": "admin",
+        "status": "pending",
+        "createdAt": "2026-12-15T09:00:00Z"
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  },
+  "AuditEventPage": {
+    "items": [
+      {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "actorId": null,
+        "action": "Demo action ",
+        "resourceId": null,
+        "createdAt": "2026-12-15T09:00:00Z"
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  },
+  "LanguagePage": {
+    "items": [
+      {
+        "key": "c",
+        "label": "Demo label ",
+        "version": "Demo version ",
+        "available": true
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  },
+  "CoursePage": {
+    "items": [
+      {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "teacherId": "d621d415-ed17-585a-b1c2-4438ebb3c04e",
+        "title": "Demo title ",
+        "description": "Demo description ",
+        "archived": true,
+        "createdAt": "2026-12-15T09:00:00Z"
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  },
+  "EnrollmentPage": {
+    "items": [
+      {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "courseId": "e66cce74-fa9e-5350-b03d-43a7e6035847",
+        "student": {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "name": "Demo name "
+        },
+        "joinedAt": "2026-12-15T09:00:00Z"
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  },
+  "LabPage": {
+    "items": [
+      {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "courseId": "e66cce74-fa9e-5350-b03d-43a7e6035847",
+        "title": "Demo title ",
+        "instructions": "Demo instructions ",
+        "learningObjectives": [],
+        "opensAt": null,
+        "closesAt": null,
+        "policy": {
+          "maxLevel": 0,
+          "mode": "progressive",
+          "suggestAfterFailures": 1,
+          "maxGenerations": 0
+        },
+        "status": "draft",
+        "createdAt": "2026-12-15T09:00:00Z"
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  },
+  "ExercisePage": {
+    "items": [
+      {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "labId": "051c2d0b-1639-503a-8f72-d321da33616d",
+        "revision": 0,
+        "title": "Demo title ",
+        "description": "Demo description ",
+        "type": "coding",
+        "position": 0,
+        "marks": 0,
+        "languages": [],
+        "examples": [],
+        "policy": null,
+        "question": null
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  },
+  "PublicTestPage": {
+    "items": [
+      {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "input": "Demo input ",
+        "expectedOutput": "Demo expectedOutput "
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  },
+  "TestCasePage": {
+    "items": [
+      {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "input": "Demo input ",
+        "expectedOutput": "Demo expectedOutput ",
+        "visibility": "public",
+        "weight": 1
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  },
+  "TeacherHintPage": {
+    "items": [
+      {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "level": 1,
+        "text": "Demo text ",
+        "diagnosticCode": null
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  },
+  "SubmissionPage": {
+    "items": [
+      {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "attemptId": "573783d0-7f77-5b42-bbec-6da011c05017",
+        "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+        "status": "pending",
+        "score": null,
+        "correct": null,
+        "createdAt": "2026-12-15T09:00:00Z"
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  },
+  "AttemptPage": {
+    "items": [
+      {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+        "studentId": "d3a13169-53a0-5db2-8088-03883762d631",
+        "language": null,
+        "sourceCode": null,
+        "kind": "run",
+        "createdAt": "2026-12-15T09:00:00Z",
+        "evaluation": null
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  },
+  "ProgressPage": {
+    "items": [
+      {
+        "student": {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "name": "Demo name "
+        },
+        "completedExercises": 0,
+        "totalExercises": 0,
+        "attemptCount": 0,
+        "hintCount": 0,
+        "latestAttemptId": null,
+        "openHelpCount": 0
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  },
+  "HelpRequestPage": {
+    "items": [
+      {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "labId": "051c2d0b-1639-503a-8f72-d321da33616d",
+        "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+        "student": {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "name": "Demo name "
+        },
+        "message": "Demo message ",
+        "status": "open",
+        "response": null,
+        "createdAt": "2026-12-15T09:00:00Z",
+        "updatedAt": "2026-12-15T09:00:00Z"
+      }
+    ],
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  },
+  "HealthResponse": {
+    "success": true,
+    "data": {
+      "status": "ok",
+      "executionAvailable": true,
+      "aiAvailable": true
+    }
+  },
+  "CsrfResponse": {
+    "success": true,
+    "data": {
+      "csrfToken": "Demo csrfToken "
+    }
+  },
+  "UserResponse": {
+    "success": true,
+    "data": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "name": "Demo name ",
+      "email": "demo@example.test",
+      "role": "admin",
+      "status": "pending",
+      "createdAt": "2026-12-15T09:00:00Z"
+    }
+  },
+  "AckResponse": {
+    "success": true,
+    "data": {
+      "message": "Demo message "
+    }
+  },
+  "PreferencesResponse": {
+    "success": true,
+    "data": {
+      "theme": "light",
+      "editorFontSize": 12
+    }
+  },
+  "UserPageResponse": {
+    "success": true,
+    "data": {
+      "items": [
+        {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "name": "Demo name ",
+          "email": "demo@example.test",
+          "role": "admin",
+          "status": "pending",
+          "createdAt": "2026-12-15T09:00:00Z"
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 1
+    }
+  },
+  "AuditEventPageResponse": {
+    "success": true,
+    "data": {
+      "items": [
+        {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "actorId": null,
+          "action": "Demo action ",
+          "resourceId": null,
+          "createdAt": "2026-12-15T09:00:00Z"
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 1
+    }
+  },
+  "DashboardResponse": {
+    "success": true,
+    "data": {
+      "courseCount": 0,
+      "labCount": 0,
+      "openHelpCount": 0
+    }
+  },
+  "LanguagePageResponse": {
+    "success": true,
+    "data": {
+      "items": [
+        {
+          "key": "c",
+          "label": "Demo label ",
+          "version": "Demo version ",
+          "available": true
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 1
+    }
+  },
+  "CoursePageResponse": {
+    "success": true,
+    "data": {
+      "items": [
+        {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "teacherId": "d621d415-ed17-585a-b1c2-4438ebb3c04e",
+          "title": "Demo title ",
+          "description": "Demo description ",
+          "archived": true,
+          "createdAt": "2026-12-15T09:00:00Z"
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 1
+    }
+  },
+  "CourseResponse": {
+    "success": true,
+    "data": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "teacherId": "d621d415-ed17-585a-b1c2-4438ebb3c04e",
+      "title": "Demo title ",
+      "description": "Demo description ",
+      "archived": true,
+      "createdAt": "2026-12-15T09:00:00Z"
+    }
+  },
+  "JoinCodeResponse": {
+    "success": true,
+    "data": {
+      "code": "Demo code "
+    }
+  },
+  "EnrollmentResponse": {
+    "success": true,
+    "data": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "courseId": "e66cce74-fa9e-5350-b03d-43a7e6035847",
+      "student": {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "name": "Demo name "
+      },
+      "joinedAt": "2026-12-15T09:00:00Z"
+    }
+  },
+  "EnrollmentPageResponse": {
+    "success": true,
+    "data": {
+      "items": [
+        {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "courseId": "e66cce74-fa9e-5350-b03d-43a7e6035847",
+          "student": {
+            "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+            "name": "Demo name "
+          },
+          "joinedAt": "2026-12-15T09:00:00Z"
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 1
+    }
+  },
+  "LabPageResponse": {
+    "success": true,
+    "data": {
+      "items": [
+        {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "courseId": "e66cce74-fa9e-5350-b03d-43a7e6035847",
+          "title": "Demo title ",
+          "instructions": "Demo instructions ",
+          "learningObjectives": [],
+          "opensAt": null,
+          "closesAt": null,
+          "policy": {
+            "maxLevel": 0,
+            "mode": "progressive",
+            "suggestAfterFailures": 1,
+            "maxGenerations": 0
+          },
+          "status": "draft",
+          "createdAt": "2026-12-15T09:00:00Z"
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 1
+    }
+  },
+  "LabResponse": {
+    "success": true,
+    "data": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "courseId": "e66cce74-fa9e-5350-b03d-43a7e6035847",
+      "title": "Demo title ",
+      "instructions": "Demo instructions ",
+      "learningObjectives": [],
+      "opensAt": null,
+      "closesAt": null,
+      "policy": {
+        "maxLevel": 0,
+        "mode": "progressive",
+        "suggestAfterFailures": 1,
+        "maxGenerations": 0
+      },
+      "status": "draft",
+      "createdAt": "2026-12-15T09:00:00Z"
+    }
+  },
+  "ValidationReportResponse": {
+    "success": true,
+    "data": {
+      "valid": true,
+      "issues": []
+    }
+  },
+  "ExercisePageResponse": {
+    "success": true,
+    "data": {
+      "items": [
+        {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "labId": "051c2d0b-1639-503a-8f72-d321da33616d",
+          "revision": 0,
+          "title": "Demo title ",
+          "description": "Demo description ",
+          "type": "coding",
+          "position": 0,
+          "marks": 0,
+          "languages": [],
+          "examples": [],
+          "policy": null,
+          "question": null
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 1
+    }
+  },
+  "ExerciseResponse": {
+    "success": true,
+    "data": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "labId": "051c2d0b-1639-503a-8f72-d321da33616d",
+      "revision": 0,
+      "title": "Demo title ",
+      "description": "Demo description ",
+      "type": "coding",
+      "position": 0,
+      "marks": 0,
+      "languages": [],
+      "examples": [],
+      "policy": null,
+      "question": null
+    }
+  },
+  "AnswerKeyResponse": {
+    "success": true,
+    "data": {
+      "expectedOutput": null,
+      "correctChoiceId": null,
+      "explanation": "Demo explanation "
+    }
+  },
+  "PublicTestPageResponse": {
+    "success": true,
+    "data": {
+      "items": [
+        {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "input": "Demo input ",
+          "expectedOutput": "Demo expectedOutput "
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 1
+    }
+  },
+  "TestCasePageResponse": {
+    "success": true,
+    "data": {
+      "items": [
+        {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "input": "Demo input ",
+          "expectedOutput": "Demo expectedOutput ",
+          "visibility": "public",
+          "weight": 1
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 1
+    }
+  },
+  "TestCaseResponse": {
+    "success": true,
+    "data": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "input": "Demo input ",
+      "expectedOutput": "Demo expectedOutput ",
+      "visibility": "public",
+      "weight": 1
+    }
+  },
+  "TeacherHintPageResponse": {
+    "success": true,
+    "data": {
+      "items": [
+        {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "level": 1,
+          "text": "Demo text ",
+          "diagnosticCode": null
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 1
+    }
+  },
+  "TeacherHintResponse": {
+    "success": true,
+    "data": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "level": 1,
+      "text": "Demo text ",
+      "diagnosticCode": null
+    }
+  },
+  "DraftResponse": {
+    "success": true,
+    "data": {
+      "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+      "language": "c",
+      "sourceCode": "Demo sourceCode ",
+      "revision": 0,
+      "updatedAt": "2026-12-15T09:00:00Z"
+    }
+  },
+  "ExecutionResponse": {
+    "success": true,
+    "data": {
+      "job": {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "attemptId": "573783d0-7f77-5b42-bbec-6da011c05017",
+        "status": "queued",
+        "createdAt": "2026-12-15T09:00:00Z",
+        "updatedAt": "2026-12-15T09:00:00Z",
+        "failureCode": null
+      },
+      "attempt": {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+        "studentId": "d3a13169-53a0-5db2-8088-03883762d631",
+        "language": null,
+        "sourceCode": null,
+        "kind": "run",
+        "createdAt": "2026-12-15T09:00:00Z",
+        "evaluation": null
+      }
+    }
+  },
+  "SubmissionResponse": {
+    "success": true,
+    "data": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "attemptId": "573783d0-7f77-5b42-bbec-6da011c05017",
+      "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+      "status": "pending",
+      "score": null,
+      "correct": null,
+      "createdAt": "2026-12-15T09:00:00Z"
+    }
+  },
+  "SubmissionPageResponse": {
+    "success": true,
+    "data": {
+      "items": [
+        {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "attemptId": "573783d0-7f77-5b42-bbec-6da011c05017",
+          "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+          "status": "pending",
+          "score": null,
+          "correct": null,
+          "createdAt": "2026-12-15T09:00:00Z"
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 1
+    }
+  },
+  "PredictionResultResponse": {
+    "success": true,
+    "data": {
+      "submission": {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "attemptId": "573783d0-7f77-5b42-bbec-6da011c05017",
+        "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+        "status": "pending",
+        "score": null,
+        "correct": null,
+        "createdAt": "2026-12-15T09:00:00Z"
+      },
+      "explanation": "Demo explanation ",
+      "expectedOutput": null,
+      "correctChoiceId": null
+    }
+  },
+  "AttemptPageResponse": {
+    "success": true,
+    "data": {
+      "items": [
+        {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+          "studentId": "d3a13169-53a0-5db2-8088-03883762d631",
+          "language": null,
+          "sourceCode": null,
+          "kind": "run",
+          "createdAt": "2026-12-15T09:00:00Z",
+          "evaluation": null
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 1
+    }
+  },
+  "AttemptResponse": {
+    "success": true,
+    "data": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+      "studentId": "d3a13169-53a0-5db2-8088-03883762d631",
+      "language": null,
+      "sourceCode": null,
+      "kind": "run",
+      "createdAt": "2026-12-15T09:00:00Z",
+      "evaluation": null
+    }
+  },
+  "AssistanceStateResponse": {
+    "success": true,
+    "data": {
+      "attemptId": "573783d0-7f77-5b42-bbec-6da011c05017",
+      "revealedHints": [],
+      "nextLevel": null,
+      "suggested": true,
+      "eligible": true,
+      "reason": null
+    }
+  },
+  "AssistanceJobResponse": {
+    "success": true,
+    "data": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "status": "queued",
+      "hint": null,
+      "failureCode": null
+    }
+  },
+  "ProgressPageResponse": {
+    "success": true,
+    "data": {
+      "items": [
+        {
+          "student": {
+            "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+            "name": "Demo name "
+          },
+          "completedExercises": 0,
+          "totalExercises": 0,
+          "attemptCount": 0,
+          "hintCount": 0,
+          "latestAttemptId": null,
+          "openHelpCount": 0
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 1
+    }
+  },
+  "ProgressResponse": {
+    "success": true,
+    "data": {
+      "student": {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "name": "Demo name "
+      },
+      "completedExercises": 0,
+      "totalExercises": 0,
+      "attemptCount": 0,
+      "hintCount": 0,
+      "latestAttemptId": null,
+      "openHelpCount": 0
+    }
+  },
+  "HelpRequestResponse": {
+    "success": true,
+    "data": {
+      "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+      "labId": "051c2d0b-1639-503a-8f72-d321da33616d",
+      "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+      "student": {
+        "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+        "name": "Demo name "
+      },
+      "message": "Demo message ",
+      "status": "open",
+      "response": null,
+      "createdAt": "2026-12-15T09:00:00Z",
+      "updatedAt": "2026-12-15T09:00:00Z"
+    }
+  },
+  "HelpRequestPageResponse": {
+    "success": true,
+    "data": {
+      "items": [
+        {
+          "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+          "labId": "051c2d0b-1639-503a-8f72-d321da33616d",
+          "exerciseId": "d9f8a663-6720-5851-b403-494c509ecac8",
+          "student": {
+            "id": "f9c329c7-4dde-5a4c-826f-569946c133ca",
+            "name": "Demo name "
+          },
+          "message": "Demo message ",
+          "status": "open",
+          "response": null,
+          "createdAt": "2026-12-15T09:00:00Z",
+          "updatedAt": "2026-12-15T09:00:00Z"
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 1
+    }
+  }
+}
